@@ -1,142 +1,70 @@
-# Jason Staker | Software Portfolio
+# jasonstaker.dev
 
-Personal portfolio website for projects, experience, resume, and contact information.
-
-Live domain: `https://jasonstaker.dev`
+Jason Staker's personal site: selected work, experience and resume. Static Astro site, deployed on Vercel.
 
 ## Stack
 
-- React 19
-- TypeScript
-- Vite 7
-- React Router 7
-- Tailwind CSS 4 (plus custom CSS in `src/index.css`)
+- Astro 7 (static output, content collections, `astro:assets`)
+- Tailwind CSS 4 via `@tailwindcss/vite` for the base reset only (no utility classes), plus `src/styles/global.css`
+- WebGL2 survey field in `src/scripts/survey-field.ts`, with a still-image fallback
+- `@astrojs/sitemap`
 
 ## Routes
 
-- `/` Home
-- `/projects` Project list
-- `/projects/:slug` Project detail page
-- `/experience` Experience timeline
-- `/resume` Resume preview + download
-- `/contact` Contact links
-- `/about` About page
-- `*` Custom 404 page
+- `/` Landing: survey-field hero, Selected work, Experience, About (text, readout and photo carousel)
+- `/work/<slug>` Project pages, one per file in `src/content/work/`
+- `/resume` Resume PDF inline on desktop, a page-1 preview on phones, with open and download links
+- `404` Not-found page
 
-## Project Structure
+## Content
 
-```text
-src/
-  app/
-    App.tsx
-    router.tsx
-  components/
-    Header.tsx
-    Footer.tsx
-    Seo.tsx
-  content/
-    site.ts
-    projects.ts
-    experience.ts
-    getProject.ts
-  layouts/
-    RootLayout.tsx
-  pages/
-    Home.tsx
-    Projects.tsx
-    ProjectDetail.tsx
-    Experience.tsx
-    Resume.tsx
-    Contact.tsx
-    About.tsx
-    NotFound.tsx
-public/
-  about/
-  projects/
-  experience/
-  resume/
-  ambient/
-  favicon.svg
-  robots.txt
-  sitemap.xml (generated)
-scripts/
-  generate-sitemap.mjs
-```
+- `src/content/work/*.md`: projects (front matter schema in `src/content.config.ts`)
+- `src/content/experience.yaml`: roles, logos and links
+- `src/content/about.md`: About text (body) and readout rows (front matter)
+- `src/content/photos/*.md`: carousel photos with captions and place labels (images in `src/assets/photos/`)
+- `src/site.ts`: name, email, links, education
+- `docs/claims-map.md`: every factual line mapped to its info-doc claim
+- `docs/asset-provenance.md`: where every image and video came from
 
-## Content-Driven Files
+All facts come from `../info-doc`. `npm run lint` runs the copy check (`scripts/check-copy.mjs`).
 
-Main profile/site information:
-
-- `src/content/site.ts`
-
-Project cards + detail content:
-
-- `src/content/projects.ts`
-
-Experience timeline content:
-
-- `src/content/experience.ts`
-
-If you add or update projects, keep `slug` and `lastUpdated` accurate. The sitemap generator reads these values.
-
-## Getting Started
-
-Requirements:
-
-- Node.js `24` (see `.nvmrc`)
-- npm
-
-Install and run locally:
+## Preview locally
 
 ```bash
-npm ci
-npm run dev
+npm install
+npm run dev        # live reload at http://localhost:4321
 ```
 
-Build and preview production output:
+Or preview the production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-Lint:
+On Windows, to keep the dev server running independently of an editor or agent session, start it in its own console window and close that window to stop it:
 
-```bash
-npm run lint
+```powershell
+Start-Process cmd.exe -ArgumentList '/k','npm run dev -- --host 127.0.0.1 --port 4321' -WindowStyle Minimized
 ```
 
 ## Scripts
 
-- `npm run dev` Start Vite dev server
-- `npm run lint` Run ESLint
-- `npm run sitemap` Generate `public/sitemap.xml`
-- `npm run build` Generate sitemap + type-check + Vite production build
-- `npm run preview` Preview production build locally
+- `npm run dev`: dev server
+- `npm run build`: static build to `dist/`
+- `npm run preview`: serve `dist/`
+- `npm run check`: Astro type check
+- `npm run lint`: ESLint and the copy check
+- `npm run field:still`: re-render the field stills (`src/assets/field.png` for the hero, `field-band.png` for page bands, `field-tile.png` for the background); needs the dev server running
+- `node scripts/render-og.mjs`: re-render the social card `public/og.jpg`; needs the dev server running
+- `node scripts/render-resume-preview.mjs`: re-render `src/assets/resume-page1.png` after replacing the resume PDF (loads pdf.js from cdnjs)
 
-## SEO, Robots, and Sitemap
-
-- Per-page metadata is handled by `src/components/Seo.tsx`
-- `public/robots.txt` allows crawling and points to sitemap
-- `scripts/generate-sitemap.mjs` builds sitemap entries from:
-  - static routes
-  - project `slug` + `lastUpdated` fields in `src/content/projects.ts`
-- Sitemap base URL comes from:
-  - `SITE_URL`, or
-  - `VITE_SITE_URL`, or
-  - fallback: `https://jasonstaker.dev`
-
-## Deployment
-
-- Configured for SPA rewrites with `vercel.json`:
-  - all routes rewrite to `/` for client-side routing
+In dev, Astro serves images from fixed URLs with a long cache. After re-rendering an image, hard-refresh (Ctrl+Shift+R) to see it. Production file names carry a content hash.
 
 ## CI
 
-GitHub Actions workflow: `.github/workflows/ci.yml`
+`.github/workflows/ci.yml` runs `npm run lint`, `npm run check` and `npm run build` on pushes and pull requests.
 
-On each push and pull request:
+## Deployment
 
-1. Install dependencies with `npm ci`
-2. Run `npm run lint`
-3. Run `npm run build`
+Vercel builds with `npm run build` and serves `dist/`. `vercel.json` sets clean URLs and redirects from the old routes.

@@ -1,0 +1,109 @@
+---
+import "../styles/global.css";
+import { site } from "../site";
+import ContactLink from "../components/ContactLink.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Social card image; defaults to the site card (public/og.jpg, 1200x627, scripts/render-og.mjs). */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
+  noIndex?: boolean;
+}
+
+const DEFAULT_OG = "/og.jpg";
+const {
+  title,
+  description,
+  ogImage = DEFAULT_OG,
+  ogImageAlt = "Jason Staker: computer science student at UBC writing C++ simulation and onboard autonomy software.",
+  ogType = "website",
+  noIndex = false,
+} = Astro.props;
+const siteUrl = Astro.site ?? new URL(site.url);
+// With build.format "file", Astro.url.pathname ends in .html at build time; the served URL doesn't.
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/(^|\/)index$/, "/");
+const canonical = new URL(path, siteUrl).href;
+const ogImageUrl = new URL(ogImage, siteUrl).href;
+const onResume = path === "/resume";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {/* Pages that aren't indexed (the 404) don't claim a canonical URL. */}
+    {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#04060b" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    {!noIndex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {
+      ogImage === DEFAULT_OG && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="627" />
+        </>
+      )
+    }
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a href="/" class="site-name">{site.name}</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/#work">Work</a></li>
+          <li class="nav-optional"><a href="/#experience">Experience</a></li>
+          <li class="nav-optional"><a href="/#about">About</a></li>
+          <li><a href="/resume" aria-current={onResume ? "page" : undefined}>Resume</a></li>
+          <li><a href={site.mailto}>Email</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer" id="contact">
+      <a class="footer-mail" href={site.mailto}>{site.email}</a>
+      <ul class="footer-links">
+        <li><ContactLink kind="linkedin" href={site.linkedin} label="LinkedIn" /></li>
+        <li><ContactLink kind="github" href={site.github} label="GitHub" /></li>
+        {!onResume && <li><ContactLink kind="resume" href="/resume" label="Resume" /></li>}
+      </ul>
+      <ul class="footer-facts">
+        <li>{site.education}</li>
+        <li>{site.certification}</li>
+      </ul>
+    </footer>
+      <script>
+      // With large text the header wraps onto more lines; page tops read --header-h to stay clear of it.
+      const header = document.querySelector<HTMLElement>(".site-header");
+      if (header) {
+        new ResizeObserver(() => {
+          document.documentElement.style.setProperty("--header-h", `${Math.ceil(header.offsetHeight)}px`);
+        }).observe(header);
+      }
+    </script>
+  </body>
+</html>

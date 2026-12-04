@@ -1,0 +1,52 @@
+---
+// Small UI icons in the same Feather style as ContactLink (MIT, feathericons.com):
+// one 24px grid, 1.75 stroke, round caps. Decorative: the control carries the label.
+interface Props {
+  name: "arrow-left" | "arrow-right" | "x";
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg class:list={["icon", className]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {
+    name === "arrow-left" && (
+      <>
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
+      </>
+    )
+  }
+  {
+    name === "arrow-right" && (
+      <>
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </>
+    )
+  }
+  {
+    name === "x" && (
+      <>
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .icon {
+    display: inline-block;
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -0.2em;
+  }
+</style>

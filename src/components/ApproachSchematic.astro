@@ -1,0 +1,164 @@
+---
+// Signature visual for UBC UAS: a schematic of the mission node's approach (side view).
+// It illustrates info-doc claims UAS-C03 (stepped approach with a dwell at each step),
+// UAS-C04 (stops at a stand-off distance) and UAS-C06 (altitude clamped between limits).
+// Not flight data; labeled "Schematic". Replace with team-approved media when available.
+const W = 640;
+const H = 360;
+const start = { x: 70, y: 96 };
+const target = { x: 560, y: 286 };
+const standoff = 92;
+const dx = target.x - start.x;
+const dy = target.y - start.y;
+const len = Math.hypot(dx, dy);
+const ux = dx / len;
+const uy = dy / len;
+// Stop point: stand-off distance short of the target along the line.
+const stop = { x: target.x - ux * standoff, y: target.y - uy * standoff };
+// Clamp: the stop sits on the minimum-altitude line.
+const minAlt = stop.y;
+const maxAlt = 74;
+const steps = [0.25, 0.5, 0.75, 1].map((k) => ({ x: start.x + (stop.x - start.x) * k, y: start.y + (stop.y - start.y) * k }));
+---
+
+<figure class="schematic">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Schematic of the mission node's approach: the drone moves toward a target in steps, holds at each step, and stops at a stand-off distance, kept between minimum and maximum altitude.">
+    <line class="limit" x1="30" x2={W - 30} y1={maxAlt} y2={maxAlt} />
+    <text class="lbl" x={W - 30} y={maxAlt - 8} text-anchor="end">max altitude</text>
+    <line class="limit" x1="30" x2={W - 30} y1={minAlt} y2={minAlt} />
+    <text class="lbl" x="30" y={minAlt + 18}>min altitude</text>
+    <line class="ground" x1="30" x2={W - 30} y1={target.y + 16} y2={target.y + 16} />
+
+    <line class="sight" x1={stop.x} y1={stop.y} x2={target.x} y2={target.y} />
+    <polyline class="path" points={[start, ...steps].map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")} />
+    <circle class="standoff" cx={target.x} cy={target.y} r={standoff} />
+
+    {
+      steps.map((p, i) => (
+        <g>
+          <circle class="dwell" cx={p.x} cy={p.y} r="9" />
+          <circle class="step" cx={p.x} cy={p.y} r="3.5" />
+          {i < steps.length - 1 && (
+            <text class="lbl" x={p.x} y={p.y - 16} text-anchor="middle">
+              dwell
+            </text>
+          )}
+        </g>
+      ))
+    }
+    <rect class="drone" x={start.x - 9} y={start.y - 6} width="18" height="12" />
+    <text class="lbl" x={start.x} y={start.y - 16} text-anchor="middle">start</text>
+
+    <g class="target">
+      <circle cx={target.x} cy={target.y} r="10" />
+      <circle cx={target.x} cy={target.y} r="3" />
+    </g>
+    <text class="lbl lbl--ir" x={target.x} y={target.y + 34} text-anchor="middle">target</text>
+    <text class="lbl lbl--ir lbl--wide" x={stop.x + 8} y={stop.y - 14}>stop at stand-off</text>
+    <text class="lbl lbl--ir lbl--narrow" x={stop.x + 8} y={stop.y - 14}>stand-off</text>
+    <text class="tag" x={W - 30} y="30" text-anchor="end">SCHEMATIC</text>
+  </svg>
+  <figcaption class="data">Mission node approach · ROS 2 / MAVROS setpoints · schematic</figcaption>
+</figure>
+
+<style>
+  .schematic {
+    margin: 0;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .limit {
+    stroke: rgb(242 230 208 / 0.25);
+    stroke-dasharray: 2 5;
+  }
+
+  .ground {
+    stroke: rgb(242 230 208 / 0.15);
+  }
+
+  .sight {
+    stroke: rgb(255 157 77 / 0.5);
+    stroke-dasharray: 4 4;
+  }
+
+  .path {
+    fill: none;
+    stroke: var(--ir);
+    stroke-width: 2;
+  }
+
+  .standoff {
+    fill: none;
+    stroke: rgb(255 157 77 / 0.35);
+    stroke-dasharray: 3 5;
+  }
+
+  .dwell {
+    fill: none;
+    stroke: rgb(242 230 208 / 0.4);
+  }
+
+  .step {
+    fill: var(--cream);
+  }
+
+  .drone {
+    fill: var(--void);
+    stroke: var(--cream);
+    stroke-width: 1.5;
+  }
+
+  .target circle {
+    fill: none;
+    stroke: var(--ir);
+    stroke-width: 1.5;
+  }
+
+  .lbl,
+  .tag {
+    font-family: var(--font-data);
+    font-size: 11px;
+    fill: var(--cream-dim);
+  }
+
+  .lbl--ir {
+    fill: var(--ir-soft);
+  }
+
+  .lbl--narrow {
+    display: none;
+  }
+
+  .tag {
+    fill: var(--ir-soft);
+    letter-spacing: 0.08em;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    color: var(--cream-dim);
+    text-wrap: balance;
+  }
+
+  /* The SVG scales to about half size on phones; enlarge its text in viewBox units to stay readable. */
+  @media (max-width: 760px) {
+    .lbl,
+    .tag {
+      font-size: 19px;
+    }
+
+    /* The full label would run past the right edge at this size. */
+    .lbl--wide {
+      display: none;
+    }
+
+    .lbl--narrow {
+      display: inline;
+    }
+  }
+</style>

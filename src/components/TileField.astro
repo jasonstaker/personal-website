@@ -1,0 +1,32 @@
+---
+// The faint field behind page sections: a seamless 2048 px tile (src/assets/field-tile.png,
+// rendered by scripts/render-field.mjs) repeated at 1024 px so it stays sharp. It fades in at the
+// top, holds through the content and fades out just before the footer. The parent must be
+// position: relative with isolation: isolate.
+import { getImage } from "astro:assets";
+import { statSync } from "node:fs";
+import fieldTile from "../assets/field-tile.png";
+
+const optimized = (await getImage({ src: fieldTile, format: "webp", width: 2048, quality: 82 })).src;
+// In dev, Astro serves images from a fixed URL with a one-year cache, so a re-rendered tile would
+// stay hidden behind the browser cache. The file's modified time in the URL forces a fresh copy.
+// Production file names already carry a content hash.
+const tileUrl = import.meta.env.DEV
+  ? `${optimized}&v=${Math.round(statSync(new URL("../assets/field-tile.png", import.meta.url)).mtimeMs)}`
+  : optimized;
+---
+
+<div class="tile-field" style={`--tile:url("${tileUrl}")`} aria-hidden="true"></div>
+
+<style>
+  .tile-field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.45;
+    background: var(--tile) 0 0 / 1024px 1024px repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, rgb(0 0 0 / 0.8) 70%, rgb(0 0 0 / 0.65) 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, rgb(0 0 0 / 0.8) 70%, rgb(0 0 0 / 0.65) 92%, transparent 100%);
+    pointer-events: none;
+  }
+</style>

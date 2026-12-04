@@ -1,0 +1,46 @@
+---
+// The title band at the top of the Resume and 404 pages: a still of the survey field under a scrim
+// that fades to void, with the page's h1. Clears the header, which grows when text is enlarged.
+import SurveyField from "./SurveyField.astro";
+
+interface Props {
+  title: string;
+  seed: number;
+  /** Crop position of the field still, so each page shows a different part of it. */
+  focus?: string;
+}
+
+const { title, seed, focus = "50% 50%" } = Astro.props;
+---
+
+<header class="band">
+  <SurveyField seed={seed} focus={focus} />
+  <h1>{title}</h1>
+</header>
+
+<style>
+  .band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(30svh, 280px);
+    padding: max(6.5rem, calc(var(--header-h, 0px) + 1.5rem)) var(--gutter) clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--void) 0%, rgb(4 6 11 / 0.75) 22%, rgb(4 6 11 / 0.3) 58%, transparent 88%);
+    pointer-events: none;
+  }
+
+  h1 {
+    font-size: var(--step-display);
+    letter-spacing: -0.045em;
+    color: var(--cream-bright);
+  }
+</style>

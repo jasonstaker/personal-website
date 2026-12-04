@@ -26,3 +26,8 @@ dist-ssr
 # Personal source material (not for publication)
 Info_Doc.md
 jason_staker.jpg
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Astro generated types
+.astro/

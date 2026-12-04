@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Jason Staker",
+  "extensions": {
+    "colorMeta": {
+      "ir": {
+        "role": "primary",
+        "displayName": "Infrared Orange",
+        "canonical": "#ff9d4d",
+        "tonalRamp": [
+          "oklch(22% 0.05 55)",
+          "oklch(32% 0.08 55)",
+          "oklch(44% 0.12 55)",
+          "oklch(56% 0.15 55)",
+          "oklch(68% 0.16 55)",
+          "oklch(78% 0.15 58)",
+          "oklch(87% 0.09 62)",
+          "oklch(95% 0.03 65)"
+        ]
+      },
+      "ir-soft": {
+        "role": "primary",
+        "displayName": "Soft Infrared",
+        "canonical": "#ffc48f",
+        "tonalRamp": [
+          "oklch(22% 0.04 62)",
+          "oklch(34% 0.06 62)",
+          "oklch(46% 0.08 62)",
+          "oklch(58% 0.1 62)",
+          "oklch(70% 0.11 64)",
+          "oklch(85% 0.09 66)",
+          "oklch(91% 0.05 68)",
+          "oklch(96% 0.02 70)"
+        ]
+      },
+      "void": {
+        "role": "neutral",
+        "displayName": "Void",
+        "canonical": "#04060b",
+        "tonalRamp": [
+          "oklch(9% 0.012 265)",
+          "oklch(15% 0.018 265)",
+          "oklch(25% 0.02 265)",
+          "oklch(38% 0.02 265)",
+          "oklch(52% 0.016 265)",
+          "oklch(67% 0.012 265)",
+          "oklch(82% 0.008 265)",
+          "oklch(95% 0.004 265)"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Instrument Plate",
+        "canonical": "#070a12",
+        "tonalRamp": [
+          "oklch(11% 0.014 265)",
+          "oklch(17% 0.018 265)",
+          "oklch(26% 0.02 265)",
+          "oklch(38% 0.02 265)",
+          "oklch(52% 0.016 265)",
+          "oklch(67% 0.012 265)",
+          "oklch(82% 0.008 265)",
+          "oklch(95% 0.004 265)"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#f2e6d0",
+        "tonalRamp": [
+          "oklch(20% 0.01 80)",
+          "oklch(32% 0.015 80)",
+          "oklch(45% 0.02 80)",
+          "oklch(58% 0.025 80)",
+          "oklch(70% 0.03 80)",
+          "oklch(81% 0.032 80)",
+          "oklch(92.5% 0.03 80)",
+          "oklch(97% 0.015 80)"
+        ]
+      },
+      "cream-bright": {
+        "role": "neutral",
+        "displayName": "Bright Cream",
+        "canonical": "#fff4e2",
+        "tonalRamp": [
+          "oklch(20% 0.01 78)",
+          "oklch(32% 0.015 78)",
+          "oklch(45% 0.02 78)",
+          "oklch(58% 0.025 78)",
+          "oklch(70% 0.028 78)",
+          "oklch(82% 0.03 78)",
+          "oklch(91% 0.03 78)",
+          "oklch(97% 0.026 78)"
+        ]
+      },
+      "cream-dim": {
+        "role": "neutral",
+        "displayName": "Dim Cream",
+        "canonical": "#cdbfa6",
+        "tonalRamp": [
+          "oklch(20% 0.01 80)",
+          "oklch(31% 0.015 80)",
+          "oklch(43% 0.02 80)",
+          "oklch(55% 0.025 80)",
+          "oklch(67% 0.03 80)",
+          "oklch(80.5% 0.033 80)",
+          "oklch(89% 0.025 80)",
+          "oklch(96% 0.012 80)"
+        ]
+      },
+      "cream-faint": {
+        "role": "neutral",
+        "displayName": "Faint Cream",
+        "canonical": "rgb(242 230 208 / 0.14)",
+        "tonalRamp": [
+          "rgb(242 230 208 / 0.06)",
+          "rgb(242 230 208 / 0.1)",
+          "rgb(242 230 208 / 0.14)",
+          "rgb(242 230 208 / 0.18)",
+          "rgb(242 230 208 / 0.25)",
+          "rgb(242 230 208 / 0.28)",
+          "rgb(242 230 208 / 0.35)",
+          "rgb(242 230 208 / 0.45)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles only, in Bright Cream; the landing name sets at -0.04em / 0.88."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section titles and write-up h2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names in spreads, role titles (capped 1.7rem), pager titles, closing Status heading."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Source names in the field, component-group leads, 404 links."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Summary under a page title and the first paragraph of a write-up."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at 58ch (62ch in project prose, line-height 1.7)."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Measured values: dates, statuses, stacks, fact labels, captions, counts. SVG labels at 11px (19px on phones)."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Plate summaries, photo captions, the section rail, phone source names (--step-sm, 0.95rem)."
+      },
+      "small-xs": {
+        "displayName": "Extra small",
+        "purpose": "Plate readout rows (--step-xs, 0.8rem)."
+      }
+    },
+    "shadows": [],
+    "surfaces": [
+      {
+        "name": "hero-scrim",
+        "value": "linear-gradient(to top, #04060b 0%, rgb(4 6 11 / 0.8) 14%, rgb(4 6 11 / 0.35) 34%, transparent 58%)",
+        "purpose": "Keeps the name and contact links readable over the live field."
+      },
+      {
+        "name": "band-scrim",
+        "value": "linear-gradient(to top, #04060b 0%, rgb(4 6 11 / 0.75) 22%, rgb(4 6 11 / 0.3) 58%, transparent 88%)",
+        "purpose": "Resume and 404 field bands."
+      },
+      {
+        "name": "viewer-glass",
+        "value": "background: rgb(4 6 11 / 0.9); backdrop-filter: blur(10px)",
+        "purpose": "Full-screen photo viewer."
+      },
+      {
+        "name": "control-glass",
+        "value": "background: rgb(4 6 11 / 0.45); backdrop-filter: blur(8px); border: 1px solid rgb(242 230 208 / 0.28)",
+        "purpose": "Round carousel and viewer controls."
+      },
+      {
+        "name": "tile-field",
+        "value": "opacity 0.45; 1024px repeat; mask linear-gradient(to bottom, transparent 0%, #000 6%, rgb(0 0 0 / 0.8) 70%, rgb(0 0 0 / 0.65) 92%, transparent 100%)",
+        "purpose": "Faint field behind every section below a band."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "House ease for every UI transition and the lock-on entrance."
+      },
+      {
+        "name": "lock-on",
+        "value": "opacity 0 + scale 1.3 to 1, 460ms; lead mark scale 1.45, 560ms; delays 0 / 140 / 240 / 310ms",
+        "purpose": "Hero targeting marks lock on in sequence; labels fade with their mark."
+      },
+      {
+        "name": "mark-tighten",
+        "value": "transform scale(0.82), 200ms",
+        "purpose": "Reticle on hover or focus of a source."
+      },
+      {
+        "name": "plate-in",
+        "value": "opacity + translateY(-4px) scale(0.98) to none, 180ms",
+        "purpose": "Hover plate entrance."
+      },
+      {
+        "name": "plate-out",
+        "value": "same properties, 120ms",
+        "purpose": "Hover plate exit, quicker than its entrance."
+      },
+      {
+        "name": "bracket-color",
+        "value": "--c (registered <color>), 160ms ease",
+        "purpose": "Bracket frames lighten to Soft Infrared or orange on hover/focus."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97), 140-160ms; round controls scale(0.94), 120ms",
+        "purpose": "Active state for buttons, links and logo slots."
+      },
+      {
+        "name": "field-fade",
+        "value": "canvas opacity 0 to 1, 600ms",
+        "purpose": "Live WebGL field fades in over its still frame."
+      },
+      {
+        "name": "thrust-draw",
+        "value": "stroke-dashoffset 1 to 0, 700ms, once at 35% visibility",
+        "purpose": "Thrust curve draws in on first scroll into view."
+      },
+      {
+        "name": "viewer",
+        "value": "opacity 200ms with @starting-style; figure scale 0.97 to 1, 240ms",
+        "purpose": "Photo viewer open and close."
+      },
+      {
+        "name": "lens-drift",
+        "value": "about 16 CSS px/s around the largest ellipse clear of [data-lens-avoid] and source marks",
+        "purpose": "Signature thin-lens gravitational lens in the live field."
+      },
+      {
+        "name": "parallax",
+        "value": "pointer offset up to 11px x / 7px y across three layers, critically damped (rate 2.6), plus slow sine drift",
+        "purpose": "Depth in the live field; mouse pointers only."
+      },
+      {
+        "name": "field-gating",
+        "value": "no start under reduced motion, without WebGL2, with Save-Data, or deviceMemory < 4; DPR cap 1.5; pause offscreen and in hidden tabs; step resolution 0.75 / 0.625 / 0.5 when 90-frame average exceeds 20ms, then stop",
+        "purpose": "Keeps the field inside a phone's frame budget."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition set to none; carousel paging becomes instant; videos do not autoplay",
+        "purpose": "Everything is simply present."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "760px"
+      },
+      {
+        "name": "resume",
+        "value": "860px"
+      },
+      {
+        "name": "lg",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid orange square button; the only orange fill on the site.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Source on GitHub</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem; border: 1px solid var(--ir, #ff9d4d); background: var(--ir, #ff9d4d); color: var(--void, #04060b); font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); font-weight: 600; text-decoration: none; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:focus-visible { outline: 2px solid var(--ir, #ff9d4d); outline-offset: 4px; border-radius: 2px; } .ds-btn:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Orange-outlined square button for the secondary action.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Download PDF</a>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem; border: 1px solid var(--ir, #ff9d4d); background: transparent; color: var(--cream, #f2e6d0); font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); font-weight: 600; text-decoration: none; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--ir, #ff9d4d); outline-offset: 4px; border-radius: 2px; } .ds-btn-quiet:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Contact Link",
+      "kind": "custom",
+      "refersTo": "contact-link",
+      "description": "Feather line icon in orange plus an underlined label; the site's call to action.",
+      "html": "<a class=\"ds-contact\" href=\"#\"><svg class=\"ds-contact-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg><span class=\"ds-contact-text\">Email</span></a>",
+      "css": ".ds-contact { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); font-size: 1.05rem; color: var(--cream, #f2e6d0); text-decoration: none; transition: color 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-contact-icon { width: 1em; height: 1em; fill: none; stroke: var(--ir, #ff9d4d); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-contact-text { text-decoration: underline; text-decoration-color: rgb(255 157 77 / 0.7); text-decoration-thickness: 1px; text-underline-offset: 0.35em; transition: text-decoration-thickness 160ms ease, text-decoration-color 160ms ease; } .ds-contact:hover { color: var(--ir-soft, #ffc48f); } .ds-contact:hover .ds-contact-text { text-decoration-thickness: 2px; text-decoration-color: var(--ir, #ff9d4d); } .ds-contact:hover .ds-contact-icon { transform: translateX(2px); } .ds-contact:focus-visible { outline: 2px solid var(--ir, #ff9d4d); outline-offset: 4px; border-radius: 2px; } .ds-contact:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Barless header over the field: name left, plain links right, orange underline on hover and current page.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-header-name\" href=\"#\">Jason Staker</a><nav><ul class=\"ds-nav\"><li><a href=\"#\">Work</a></li><li><a href=\"#\">Experience</a></li><li><a href=\"#\" aria-current=\"page\">Resume</a></li><li><a href=\"#\">Email</a></li></ul></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; background: var(--void, #04060b); color: var(--cream, #f2e6d0); font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); } .ds-header-name { padding-block: 0.6rem; font-weight: 600; letter-spacing: -0.01em; color: inherit; text-decoration: none; } .ds-nav { display: flex; gap: clamp(0.9rem, 2.4vw, 2rem); margin: 0; padding: 0; list-style: none; } .ds-nav a { display: inline-block; padding-block: 0.6rem; color: inherit; text-decoration: none; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; } .ds-nav a:hover, .ds-nav a[aria-current=page] { text-decoration: underline; text-decoration-color: var(--ir, #ff9d4d); } .ds-nav a:focus-visible { outline: 2px solid var(--ir, #ff9d4d); outline-offset: 4px; border-radius: 2px; }"
+    },
+    {
+      "name": "Targeting Mark and Plate",
+      "kind": "custom",
+      "refersTo": "source-plate",
+      "description": "Signature: four orange corner brackets around a source, name and designation beside it; hover or focus tightens the mark and opens a bordered plate joined by a leader tick.",
+      "html": "<div class=\"ds-source\"><a class=\"ds-source-link\" href=\"#\"><span class=\"ds-mark\"><span class=\"ds-reticle\"></span></span><span class=\"ds-source-label\"><span class=\"ds-source-name\">Rocket Flight Simulator</span><span class=\"ds-source-id\">Jun 2026</span></span></a><div class=\"ds-plate\"><p class=\"ds-plate-summary\">A C++17 point-mass (3-DOF) flight simulator for high-power rockets.</p><p class=\"ds-plate-status\">In progress</p></div></div>",
+      "css": ".ds-source { position: relative; padding: 1rem 1rem 9rem; background: var(--void, #04060b); color: var(--cream, #f2e6d0); font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); } .ds-source-link { display: flex; align-items: center; gap: 1rem; color: inherit; text-decoration: none; } .ds-mark { position: relative; width: 84px; aspect-ratio: 1; flex: none; } .ds-reticle { --c: var(--ir, #ff9d4d); --arm: 22%; position: absolute; inset: 0; background: linear-gradient(var(--c), var(--c)) top left / var(--arm) 1.5px no-repeat, linear-gradient(var(--c), var(--c)) top left / 1.5px var(--arm) no-repeat, linear-gradient(var(--c), var(--c)) top right / var(--arm) 1.5px no-repeat, linear-gradient(var(--c), var(--c)) top right / 1.5px var(--arm) no-repeat, linear-gradient(var(--c), var(--c)) bottom left / var(--arm) 1.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 1.5px var(--arm) no-repeat, linear-gradient(var(--c), var(--c)) bottom right / var(--arm) 1.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 1.5px var(--arm) no-repeat; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-reticle::after { content: ''; position: absolute; inset: 34%; border-radius: 50%; background: radial-gradient(closest-side, #fff6e6, rgb(255 157 77 / 0.7) 40%, transparent); } .ds-source-label { display: grid; gap: 0.15rem; } .ds-source-name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; } .ds-source-id { font-family: var(--font-data, 'Martian Mono', monospace); font-size: 0.75rem; color: var(--ir-soft, #ffc48f); } .ds-plate { position: absolute; left: calc(1rem + 42px); top: calc(1rem + 84px + 0.9rem); width: 17rem; padding: 0.8rem 0.95rem; background: rgb(7 10 18 / 0.95); border: 1px solid var(--ir, #ff9d4d); opacity: 0; transform: translateY(-4px) scale(0.98); transform-origin: top left; pointer-events: none; transition: opacity 120ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-plate::before { content: ''; position: absolute; left: -1px; top: -0.9rem; width: 1px; height: 0.9rem; background: var(--ir, #ff9d4d); } .ds-plate-summary { margin: 0; font-size: 0.9rem; line-height: 1.4; color: var(--cream-dim, #cdbfa6); } .ds-plate-status { margin: 0.4rem 0 0; font-family: var(--font-data, 'Martian Mono', monospace); font-size: 0.75rem; color: var(--ir-soft, #ffc48f); } .ds-source:hover .ds-plate, .ds-source:focus-within .ds-plate { opacity: 1; transform: none; transition-duration: 180ms; } .ds-source:hover .ds-reticle, .ds-source:focus-within .ds-reticle { transform: scale(0.82); } .ds-source:focus-within .ds-reticle { --c: var(--ir-soft, #ffc48f); } .ds-source-link:focus-visible { outline: none; } .ds-source-link:hover .ds-source-name, .ds-source-link:focus-visible .ds-source-name { text-decoration: underline; text-decoration-color: var(--ir, #ff9d4d); }"
+    },
+    {
+      "name": "Bracket Frame",
+      "kind": "card",
+      "description": "Corner-bracket frame around a project visual; brackets lighten on hover.",
+      "html": "<a class=\"ds-frame\" href=\"#\"><div class=\"ds-frame-visual\"></div></a>",
+      "css": "@property --c { syntax: '<color>'; inherits: false; initial-value: #ff9d4d; } .ds-frame { --c: var(--ir, #ff9d4d); --arm: 1.1rem; display: block; max-width: 28rem; padding: 0.7rem; text-decoration: none; background: linear-gradient(var(--c), var(--c)) top left / var(--arm) 1.5px no-repeat, linear-gradient(var(--c), var(--c)) top left / 1.5px var(--arm) no-repeat, linear-gradient(var(--c), var(--c)) top right / var(--arm) 1.5px no-repeat, linear-gradient(var(--c), var(--c)) top right / 1.5px var(--arm) no-repeat, linear-gradient(var(--c), var(--c)) bottom left / var(--arm) 1.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 1.5px var(--arm) no-repeat, linear-gradient(var(--c), var(--c)) bottom right / var(--arm) 1.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 1.5px var(--arm) no-repeat; transition: --c 160ms ease; } .ds-frame-visual { aspect-ratio: 16 / 9; background: rgb(7 10 18 / 0.92); } .ds-frame:hover { --c: var(--ir-soft, #ffc48f); } .ds-frame:focus-visible { outline: 2px solid var(--ir, #ff9d4d); outline-offset: 4px; border-radius: 2px; }"
+    },
+    {
+      "name": "Experience Track Item",
+      "kind": "custom",
+      "description": "Vertical track with square node; ongoing roles draw line and node in orange; logo as a cream silhouette in dim brackets.",
+      "html": "<ol class=\"ds-track\"><li class=\"ds-track-item ds-track-item--ongoing\"><span class=\"ds-track-node\"></span><p class=\"ds-track-dates\">Sep 2026 to Apr 2027</p><h3 class=\"ds-track-title\">Software Developer Co-op</h3><p class=\"ds-track-org\">Visier Inc.</p></li><li class=\"ds-track-item\"><span class=\"ds-track-node\"></span><p class=\"ds-track-dates\">May 2025 to Sep 2025</p><h3 class=\"ds-track-title\">Software / Business Development Intern</h3><p class=\"ds-track-org\">HOTB Software Solutions</p></li></ol>",
+      "css": ".ds-track { margin: 0; padding: 1rem; list-style: none; background: var(--void, #04060b); color: var(--cream, #f2e6d0); font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); } .ds-track-item { position: relative; padding: 0 0 2rem 2.75rem; } .ds-track-item::before { content: ''; position: absolute; left: 0.6rem; top: 0.4rem; bottom: -0.4rem; border-left: 1.5px solid rgb(242 230 208 / 0.18); } .ds-track-item:last-child::before { bottom: auto; height: 1rem; } .ds-track-item--ongoing::before { border-left-color: var(--ir, #ff9d4d); } .ds-track-node { position: absolute; left: 0.1rem; top: 0.35rem; width: 1.05rem; aspect-ratio: 1; background: var(--void, #04060b); border: 1.5px solid rgb(242 230 208 / 0.45); } .ds-track-item--ongoing .ds-track-node { border-color: var(--ir, #ff9d4d); background: radial-gradient(closest-side, var(--ir, #ff9d4d) 45%, var(--void, #04060b) 50%); } .ds-track-dates { margin: 0 0 0.5rem; font-family: var(--font-data, 'Martian Mono', monospace); font-size: 0.75rem; color: var(--ir-soft, #ffc48f); } .ds-track-title { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; } .ds-track-org { margin: 0.2rem 0 0; color: var(--cream-dim, #cdbfa6); }"
+    },
+    {
+      "name": "Bracket Control",
+      "kind": "button",
+      "refersTo": "bracket-control",
+      "description": "Translucent blurred square control with orange corner brackets, for the photo carousel and viewer.",
+      "html": "<button class=\"ds-bracket-control\" type=\"button\" aria-label=\"Next photo\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></button>",
+      "css": ".ds-bracket-control { --c: var(--ir, #ff9d4d); --arm: 0.6rem; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; background-color: rgb(4 6 11 / 0.45); background-image: linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)); background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right; background-size: var(--arm) 1.5px, 1.5px var(--arm), var(--arm) 1.5px, 1.5px var(--arm), var(--arm) 1.5px, 1.5px var(--arm), var(--arm) 1.5px, 1.5px var(--arm); background-repeat: no-repeat; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--cream, #f2e6d0); cursor: pointer; transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1), color 140ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-bracket-control svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-bracket-control:hover { --c: var(--ir-soft, #ffc48f); background-color: rgb(4 6 11 / 0.7); color: var(--ir-soft, #ffc48f); } .ds-bracket-control:focus-visible { outline: 2px solid var(--ir, #ff9d4d); outline-offset: 4px; } .ds-bracket-control:active { transform: scale(0.96); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Survey Field",
+    "overview": "The site is a live deep-sky survey field on near-black. Jason's projects are the brightest, most detailed sources in it, each locked inside an infrared-orange corner-bracket targeting mark and labeled like a catalog entry, while a slow thin gravitational lens drifts through the background galaxies and bends them. Everything below the hero continues the same field faintly, as a tiled backdrop that fades in under each page and fades out before the footer, so the whole site reads as one instrument view.\n\nThe type is large, warm and confident: Bricolage Grotesque in cream, tight-tracked and heavy at display sizes, set against measured values in Martian Mono. Orange is the instrument's own color: it draws targets, leaders, underlines, the focus ring and anything ongoing, and it never fills large surfaces except the one primary button. Surfaces are flat; depth comes from the field's three parallax layers and from dark scrims that keep text readable over it. Density is generous: wide section spacing, a 58ch reading measure, and spreads that give each project a full row.\n\nConfirmed rejections from the direction contract: no photographs or renders in the landing first viewport, no stock starfields, no planets, no neon, no crosshair reticles, and no hero-image-over-a-card-grid layout.",
+    "keyCharacteristics": [
+      "Near-black void with a procedural galaxy field (live WebGL2 on the landing hero, still frames and a faint tile everywhere else).",
+      "Four-corner brackets in 1.5px orange are the one framing device for anything targeted.",
+      "Warm cream display type in Bricolage Grotesque; measured values, dates and statuses in Martian Mono.",
+      "Square corners and hairline dividers; no shadows, no filled cards.",
+      "Motion that locks on, tightens and draws, always skippable under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Infrared Voice Rule",
+        "body": "Orange marks what is targeted, active or interactive. It appears as lines, strokes and small marks; the primary button is its only solid fill. Text in orange is always Soft Infrared and always data.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Light Rule",
+        "body": "All text is cream on void, in three steps (bright for titles, cream for content, dim for support). There is no pure white and no grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured Values Rule",
+        "body": "Martian Mono is for values a reader could check: dates, statuses, units, counts, credits. Never for headings, prose or buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Role Per Step Rule",
+        "body": "Each step of the scale has one job, and each is clearly larger than the next; new text picks an existing step instead of adding a size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Field Is the Depth Rule",
+        "body": "Never add shadows to suggest elevation. Separate layers with the field, a scrim, or a hairline.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Still Underneath Rule",
+        "body": "Every live field sits on a still frame of the same generator. The still is the page with JavaScript off, under reduced motion, without WebGL2, with Save-Data on, or on devices reporting under 4 GB of memory.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do frame anything targeted or featured with four 1.5px orange corner brackets, never a full box.",
+      "Do keep orange to lines, strokes, small marks and the one primary button; set orange text in Soft Infrared and only for data.",
+      "Do put dates, statuses, stacks, units and credits in Martian Mono at 0.75rem with tabular figures.",
+      "Do gate hover effects behind `(hover: hover) and (pointer: fine)` and give every mouse affordance a keyboard-focus equivalent.",
+      "Do keep touch targets at 44px or more (48px for buttons and round controls).",
+      "Do use the house ease (cubic-bezier(0.23, 1, 0.32, 1)), keep exits quicker than entrances, and press-scale controls to 0.97.",
+      "Do ship a still frame under every live field and stop the field offscreen, in background tabs, and when frames run long.",
+      "Do let all motion collapse to the final state under prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't place photographs or project renders in the landing first viewport.",
+      "Don't use stock starfields, planets, neon or crosshair reticles; the field is procedural and the target is the bracket.",
+      "Don't add box-shadows or rounded rectangles; depth comes from the field and scrims, corners stay square.",
+      "Don't fill large areas with orange or use it for body text.",
+      "Don't set prose or headings in Martian Mono.",
+      "Don't let the lens or any motion pass under the name, the contact links or a targeting mark."
+    ]
+  }
+}

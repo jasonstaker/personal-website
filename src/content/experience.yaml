@@ -1,0 +1,49 @@
+# Experience, newest first. Titles and dates follow info-doc 01_CANONICAL_FACTS.md.
+- id: visier
+  order: 10
+  org: Visier Inc.
+  logo: ../assets/experience/visier-logo.png
+  url: https://www.visier.com/
+  title: Software Developer Co-op, Platform Framework team
+  start: Sep 2026
+  end: Apr 2027
+  line: Authentication and account-management code in a multi-tenant platform, shipped through pull requests with unit tests.
+
+- id: staker-legal-technology
+  order: 20
+  org: Staker Legal Technology
+  initials: SLT
+  title: Software Developer (Contract)
+  start: May 2026
+  end: Present
+  line: Sole developer of a Python document-generation system for a California trust-administration practice. Its notice engine encodes 18 named legal rules, each with its statutory citation.
+
+- id: ubc-uas
+  order: 30
+  org: UBC Uncrewed Aircraft Systems
+  logo: ../assets/experience/ubc-uas-mark.png
+  url: https://ubcuas.com/
+  title: Software team, Autonomy
+  start: Sep 2025
+  end: Present
+  line: Wrote two ROS 2 nodes that ran on the Jetson Nano and flew at AEAC 2026, where the team placed 4th overall.
+
+- id: hotb-2025
+  order: 40
+  org: HOTB Software Solutions
+  logo: ../assets/experience/hotb-logo.png
+  url: https://hotbsoftware.com/
+  title: Software / Business Development Intern
+  start: May 2025
+  end: Sep 2025
+  line: Built a desktop RFP scraper covering 48 U.S. states plus D.C. and 42 major counties, cutting manual retrieval time by ~80%.
+
+- id: hotb-2023
+  order: 50
+  org: HOTB Software Solutions
+  logo: ../assets/experience/hotb-logo.png
+  url: https://hotbsoftware.com/
+  title: Quality Assurance Intern
+  start: Jun 2023
+  end: Jul 2023
+  line: Automated 50+ Postman API test scripts across QA, Stage and Prod environments.

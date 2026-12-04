@@ -1,0 +1,98 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PageBand from "../components/PageBand.astro";
+import TileField from "../components/TileField.astro";
+import Icon from "../components/Icon.astro";
+
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+const pages = [
+  { href: "/", label: "Home" },
+  ...work.map((entry) => ({ href: `/work/${entry.id}`, label: entry.data.title })),
+  { href: "/resume", label: "Resume" },
+];
+---
+
+<Base title="Page not found | Jason Staker" description="This page doesn't exist on jasonstaker.dev." noIndex>
+  <PageBand title="Page not found" seed={404} focus="60% 40%" />
+
+  <div class="below">
+    <TileField />
+    <p class="lede">Nothing lives at this address. These pages do:</p>
+    <ul class="links">
+      {
+        pages.map((page) => (
+          <li>
+            <a href={page.href}>
+              <span>{page.label}</span>
+              <Icon name="arrow-right" class="link-arrow" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .below {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(2rem, 4vw, 3rem) var(--gutter) clamp(4rem, 9vw, 7rem);
+  }
+
+  .lede {
+    font-size: var(--step-lead);
+    color: var(--cream-dim);
+    max-width: var(--measure);
+  }
+
+  /* A ruled list, like the project facts: one row per page, an arrow at the end. */
+  .links {
+    max-width: 34rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links li {
+    border-top: 1px solid var(--cream-faint);
+  }
+
+  .links li:first-child {
+    border-top-color: var(--ir);
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    font-size: var(--step-3);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .links :global(.link-arrow) {
+    color: var(--ir);
+    transition: transform 160ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .links a:hover span {
+      text-decoration: underline;
+      text-decoration-color: var(--ir);
+    }
+
+    .links a:hover :global(.link-arrow) {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .links a:hover :global(.link-arrow) {
+      transform: none;
+    }
+  }
+</style>

@@ -1,3 +1,14 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/projects/rocket-sim", "destination": "/work/rocket-sim", "permanent": true },
+    { "source": "/projects/schwarzschild-blackhole-renderer", "destination": "/work/schwarzschild-ray-tracer", "permanent": true },
+    { "source": "/projects/2d-physics-demo", "destination": "/work/physics-engine-2d", "permanent": true },
+    { "source": "/projects/:slug", "destination": "/#work", "permanent": true },
+    { "source": "/projects", "destination": "/#work", "permanent": true },
+    { "source": "/experience", "destination": "/#experience", "permanent": true },
+    { "source": "/about", "destination": "/#about", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true }
+  ]
 }

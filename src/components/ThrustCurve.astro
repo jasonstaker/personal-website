@@ -1,0 +1,145 @@
+---
+// Signature visual for the Rocket Flight Simulator: the AeroTech J415W thrust curve,
+// drawn from the measured test-stand data rocket-sim parses (src/data, from ThrustCurve.org).
+// Labeled values are info-doc validated claims (SIM-C05, SIM-C07). No apogee anywhere.
+import engText from "../data/AeroTech_J415W.eng?raw";
+import { parseEng } from "../lib/eng";
+
+const motor = parseEng(engText);
+const W = 640;
+const H = 360;
+const pad = { l: 56, r: 24, t: 28, b: 48 };
+const tMax = 3.5;
+const fMax = 600;
+const x = (t: number) => pad.l + (t / tMax) * (W - pad.l - pad.r);
+const y = (f: number) => H - pad.b - (f / fMax) * (H - pad.t - pad.b);
+const line = motor.points.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)} ${y(p.f).toFixed(1)}`).join(" ");
+const area = `${line} L${x(motor.points.at(-1)!.t).toFixed(1)} ${y(0)} L${x(0)} ${y(0)} Z`;
+const tTicks = [0, 1, 2, 3];
+const fTicks = [0, 200, 400, 600];
+const burnout = 3.358;
+---
+
+<figure class="thrust">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Thrust curve of the AeroTech ${motor.name} motor: thrust in newtons against time in seconds, rising to about 550 N and burning out at ${burnout} s.`}>
+    <g class="grid">
+      {fTicks.map((f) => <line x1={pad.l} x2={W - pad.r} y1={y(f)} y2={y(f)} />)}
+    </g>
+    <path class="area" d={area} />
+    <path class="curve" d={line} pathLength="1" />
+    <g class="pts">
+      {motor.points.map((p) => <circle cx={x(p.t)} cy={y(p.f)} r="2.2" />)}
+    </g>
+    <line class="burnout" x1={x(burnout)} x2={x(burnout)} y1={pad.t} y2={y(0)} />
+    <text class="lbl lbl--ir" x={x(burnout) - 6} y={pad.t + 12} text-anchor="end">burnout 3.358 s</text>
+    <text class="lbl" x={x(1.6)} y={y(560) - 14} text-anchor="middle">total impulse 1,290.54 N·s</text>
+    <g class="axis">
+      {tTicks.map((t) => <text x={x(t)} y={H - pad.b + 20} text-anchor="middle">{t}</text>)}
+      {fTicks.map((f) => <text x={pad.l - 10} y={y(f) + 4} text-anchor="end">{f}</text>)}
+      <text x={W - pad.r} y={H - 10} text-anchor="end">time (s)</text>
+      <text x={pad.l - 10} y={pad.t - 12} text-anchor="end">N</text>
+    </g>
+  </svg>
+  <figcaption class="data">AeroTech {motor.name} · {motor.points.length - 1} measured points · test-stand data: ThrustCurve.org</figcaption>
+</figure>
+
+<style>
+  .thrust {
+    margin: 0;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .grid line {
+    stroke: rgb(242 230 208 / 0.1);
+    stroke-width: 1;
+  }
+
+  .area {
+    fill: rgb(255 157 77 / 0.12);
+  }
+
+  .curve {
+    fill: none;
+    stroke: var(--ir);
+    stroke-width: 2.25;
+    stroke-linejoin: round;
+  }
+
+  .pts circle {
+    fill: var(--cream);
+  }
+
+  .burnout {
+    stroke: var(--ir-soft);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .lbl,
+  .axis text {
+    font-family: var(--font-data);
+    font-size: 11px;
+    fill: var(--cream-dim);
+  }
+
+  .lbl {
+    fill: var(--cream);
+  }
+
+  .lbl--ir {
+    fill: var(--ir-soft);
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    color: var(--cream-dim);
+    text-wrap: balance;
+  }
+
+  /* The SVG scales to about half size on phones; enlarge its text in viewBox units to stay readable. */
+  @media (max-width: 760px) {
+    .lbl,
+    .axis text {
+      font-size: 19px;
+    }
+
+    /* Drop the burnout label below the impulse label so the larger text doesn't collide. */
+    .lbl--ir {
+      transform: translateY(26px);
+    }
+  }
+
+  /* Draws once when first scrolled into view (class set by the page script). */
+  :global(.thrust-armed) .curve {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  :global(.thrust-armed.thrust-in) .curve {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 700ms var(--ease-out);
+  }
+
+  /* The measured points and the fill arrive as the line reaches them. */
+  :global(.thrust-armed) .area,
+  :global(.thrust-armed) .pts {
+    opacity: 0;
+  }
+
+  :global(.thrust-armed.thrust-in) .area,
+  :global(.thrust-armed.thrust-in) .pts {
+    opacity: 1;
+    transition: opacity 300ms var(--ease-out) 450ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.thrust-armed) .curve {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

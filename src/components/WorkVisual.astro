@@ -1,0 +1,63 @@
+---
+// A project's signature visual (landing spreads and project pages), chosen by the entry's `visual` field.
+import type { CollectionEntry } from "astro:content";
+import { Picture, getImage } from "astro:assets";
+import ThrustCurve from "./ThrustCurve.astro";
+import ApproachSchematic from "./ApproachSchematic.astro";
+
+interface Props {
+  entry: CollectionEntry<"work">;
+  /** Image sizes hint for the layout the visual sits in. */
+  sizes?: string;
+}
+
+const { entry, sizes = "(min-width: 760px) 50vw, 100vw" } = Astro.props;
+const { visual, media } = entry.data;
+// Video posters are served as WebP, sized for the frame. Their dimensions reserve the video's space.
+const posterImage = media?.poster ? await getImage({ src: media.poster, format: "webp", width: 1080, quality: 80 }) : undefined;
+const poster = posterImage?.src;
+const videoSize = media?.poster ? { width: media.poster.width, height: media.poster.height } : {};
+---
+
+<div class:list={["work-visual", `work-visual--${visual ?? "none"}`]}>
+  {visual === "thrust-curve" && <ThrustCurve />}
+  {visual === "schematic" && <ApproachSchematic />}
+  {
+    visual === "image" && media?.type === "image" && typeof media.src !== "string" && (
+      <Picture src={media.src} alt={media.alt} formats={["avif", "webp"]} widths={[640, 1000, 1400]} sizes={sizes} loading="lazy" />
+    )
+  }
+  {
+    visual === "video" && media?.type === "video" && typeof media.src === "string" && (
+      <video muted loop playsinline preload="none" poster={poster} {...videoSize} aria-label={media.alt} data-autoplay-in-view>
+        <source src={media.src.replace(/\.mp4$/, ".webm")} type="video/webm" />
+        <source src={media.src} type="video/mp4" />
+      </video>
+    )
+  }
+</div>
+
+<script>
+  import { setupAutoplay } from "../scripts/autoplay";
+  setupAutoplay();
+</script>
+
+<style>
+  .work-visual {
+    position: relative;
+  }
+
+  .work-visual :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .work-visual :global(img),
+  .work-visual video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

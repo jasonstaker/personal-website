@@ -1,0 +1,107 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  seed?: number;
+  /** Run the live WebGL field (landing hero). Work pages show the still only. */
+  live?: boolean;
+  /** Shifts the still's crop so each work page shows a different part of the field. */
+  focus?: string;
+}
+
+const { seed = 1975, live = false, focus = "50% 50%" } = Astro.props;
+
+// The stills are frames of the same generator, captured by scripts/render-field.mjs:
+// the landing hero keeps the full field; page bands use a sparser version (mostly 1/8 density, a few clusters near 1/2).
+const stills = import.meta.glob<{ default: ImageMetadata }>(["../assets/field.png", "../assets/field-band.png"], { eager: true });
+const still = (live ? undefined : stills["../assets/field-band.png"]?.default) ?? stills["../assets/field.png"]?.default;
+---
+
+{
+  live && (
+    <script is:inline>
+      // Before first paint: if the live field is likely to run, start the hero on plain void and let
+      // the live field fade in, so the still (a different frame) never flashes first. survey-field.ts
+      // clears this on any fallback; the timer clears it if the field never starts.
+      (function () {
+        const html = document.documentElement;
+        const nav = navigator;
+        const ok =
+          "WebGL2RenderingContext" in window &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          !(nav.connection && nav.connection.saveData) &&
+          !(typeof nav.deviceMemory === "number" && nav.deviceMemory < 4);
+        if (!ok) return;
+        html.classList.add("field-pending");
+        setTimeout(function () {
+          if (!document.querySelector(".field-live")) html.classList.remove("field-pending");
+        }, 3000);
+      })();
+    </script>
+  )
+}
+
+<div class="survey-field" data-survey-field data-seed={seed} data-live={live ? "" : undefined}>
+  {
+    still && (
+      <Image
+        class="field-still"
+        src={still}
+        alt=""
+        widths={[800, 1400, 2000, 2400]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="low"
+        style={`object-position:${focus}`}
+      />
+    )
+  }
+  {live && <canvas class="field-canvas" aria-hidden="true" />}
+</div>
+
+{
+  live && (
+    <script>
+      import { mountSurveyFields } from "../scripts/survey-field";
+      mountSurveyFields();
+    </script>
+  )
+}
+
+<style>
+  .survey-field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(90% 70% at 68% 38%, #0b0f1c 0%, var(--void) 72%);
+  }
+
+  .field-still,
+  .field-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .field-still {
+    transition: opacity 400ms var(--ease-out);
+  }
+
+  /* Live field expected: hold the still back so the hero opens on void and the field fades in. */
+  :global(.field-pending) .survey-field[data-live] .field-still {
+    opacity: 0;
+  }
+
+  .field-canvas {
+    opacity: 0;
+    transition: opacity 700ms var(--ease-out);
+  }
+
+  .field-canvas:global(.is-ready) {
+    opacity: 1;
+  }
+</style>

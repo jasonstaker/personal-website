@@ -1,0 +1,525 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import SurveyField from "../../components/SurveyField.astro";
+import WorkVisual from "../../components/WorkVisual.astro";
+import TileField from "../../components/TileField.astro";
+import { formatMonth, formatStarted } from "../../lib/format";
+import ContactLink from "../../components/ContactLink.astro";
+import Icon from "../../components/Icon.astro";
+
+export const getStaticPaths = (async () => {
+  const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: work[i - 1] ?? null, next: work[i + 1] ?? null },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: CollectionEntry<"work">;
+  prev: CollectionEntry<"work"> | null;
+  next: CollectionEntry<"work"> | null;
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const { title, summary, status, updated, started, repo, stack, readout } = entry.data;
+const seed = [...entry.id].reduce((n, ch) => n * 31 + ch.charCodeAt(0), 7) % 100000;
+---
+
+<Base title={`${title} | Jason Staker`} description={summary} ogType="article">
+  <article>
+    <header class="source-head">
+      <SurveyField seed={seed} focus={`${seed % 100}% ${(seed >> 3) % 100}%`} />
+      <div class="head-text">
+        <h1>{title}</h1>
+        <p class="summary">{summary}</p>
+        {repo && (
+          <p class="head-repo">
+            <ContactLink kind="github" href={repo} label="Source on GitHub" />
+          </p>
+        )}
+      </div>
+    </header>
+
+    <div class="below">
+    <TileField />
+
+    <div class="body">
+      {
+        entry.data.visual && (
+          <div class="cutout-frame visual">
+            <WorkVisual entry={entry} sizes="(min-width: 1100px) 64rem, 100vw" />
+          </div>
+        )
+      }
+
+      <nav class="rail" aria-label="On this page">
+        <ol>
+          {
+            sections.map((h) => (
+              <li>
+                <a href={`#${h.slug}`} data-rail={h.slug}>
+                  {h.text}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <aside class="facts" aria-label="Project facts">
+        <dl class="fact-list">
+          <div>
+            <dt class="data">Status</dt>
+            <dd>{status === "in-progress" ? "In progress" : "Done"}</dd>
+          </div>
+          <div>
+            <dt class="data">Started</dt>
+            <dd>
+              <time datetime={started}>{formatStarted(started)}</time>
+            </dd>
+          </div>
+          {
+            updated && (
+              <div>
+                <dt class="data">Updated</dt>
+                <dd>{formatMonth(updated)}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt class="data">Built with</dt>
+            <dd>{stack.join(" · ")}</dd>
+          </div>
+          {
+            readout?.map((row) => (
+              <div>
+                <dt class="data">{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        {
+          repo && (
+            <a class="button" href={repo} target="_blank" rel="noopener noreferrer">
+              Source on GitHub
+            </a>
+          )
+        }
+      </aside>
+    </div>
+
+    {
+      (prev || next) && (
+        <nav class="pager cutout-frame" aria-label="More projects">
+          {prev ? (
+            <a class="pager-link" href={`/work/${prev.id}`}>
+              <span class="pager-title"><Icon name="arrow-left" class="pager-arrow" /> {prev.data.title}</span>
+              <span class="data pager-dir">Previous project · {formatStarted(prev.data.started)}</span>
+            </a>
+          ) : (
+            <a class="pager-link" href="/#work">
+              <span class="pager-title"><Icon name="arrow-left" class="pager-arrow" /> All work</span>
+              <span class="data pager-dir">Back to the landing page</span>
+            </a>
+          )}
+          {next && (
+            <a class="pager-link pager-link--next" href={`/work/${next.id}`}>
+              <span class="pager-title">{next.data.title} <Icon name="arrow-right" class="pager-arrow pager-arrow--next" /></span>
+              <span class="data pager-dir">Next project · {formatStarted(next.data.started)}</span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+    </div>
+  </article>
+</Base>
+
+<script>
+  // Mark the section in view in the rail. Purely an aid; the page reads the same without it.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>("[data-rail]").forEach((a) => links.set(a.dataset.rail!, a));
+  const heads = [...document.querySelectorAll<HTMLElement>(".prose h2[id]")];
+  if (links.size && heads.length) {
+    const setCurrent = (id: string) => links.forEach((a, key) => a.toggleAttribute("aria-current", key === id));
+    // The current section is the last heading that has passed the reading line (35% down the screen).
+    const recompute = () => {
+      const line = window.innerHeight * 0.35;
+      const passed = heads.filter((h) => h.getBoundingClientRect().top <= line);
+      setCurrent((passed.at(-1) ?? heads[0]).id);
+    };
+    const io = new IntersectionObserver(recompute, { rootMargin: "0px 0px -65% 0px" });
+    heads.forEach((h) => io.observe(h));
+    recompute();
+  }
+</script>
+
+<style>
+  .source-head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: min(62svh, 560px);
+    display: flex;
+    align-items: flex-end;
+    padding: max(7rem, calc(var(--header-h, 0px) + 1.5rem)) var(--gutter) clamp(2rem, 5vw, 3.5rem);
+  }
+
+  /* Scrim: keeps the title readable over the field and fades into the page. */
+  .source-head::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, var(--void) 0%, rgb(4 6 11 / 0.6) 40%, transparent 78%),
+      linear-gradient(to right, rgb(4 6 11 / 0.6) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .head-text {
+    max-width: 56rem;
+  }
+
+  .head-repo {
+    margin-top: 1rem;
+  }
+
+  /* Capped by viewport width on phones so long single words (Schwarzschild) fit on one line. */
+  h1 {
+    font-size: min(var(--step-display), 12.5vw);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--cream-bright);
+  }
+
+  .summary {
+    margin-top: 1.25rem;
+    max-width: 44ch;
+    font-size: var(--step-lead);
+    line-height: 1.45;
+    color: var(--cream-dim);
+  }
+
+  /* Everything below the header band sits on the faint tiled field, down to the footer. */
+  .below {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+
+  /* Reading grid: section rail, the write-up at reading width, sticky facts. The visual is the first
+     row, spanning the write-up and facts columns, so its edges line up with the text below. */
+  .body {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 62ch) minmax(15rem, 19rem);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: start;
+    padding: 0 var(--gutter);
+  }
+
+  .body:not(:has(.visual)) {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .visual {
+    grid-column: 2 / -1;
+    margin-bottom: 0.5rem;
+  }
+
+  .rail,
+  .facts {
+    position: sticky;
+    top: 2rem;
+  }
+
+  .rail ol {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--cream-faint);
+  }
+
+  .rail a {
+    position: relative;
+    display: block;
+    padding: 0.4rem 0 0.4rem 0.9rem;
+    font-size: var(--step-sm);
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .rail a::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0.45rem;
+    bottom: 0.45rem;
+    border-left: 2px solid var(--ir);
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .rail a[aria-current] {
+    color: var(--cream);
+  }
+
+  .rail a[aria-current]::before {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .rail a:hover {
+      color: var(--cream);
+    }
+  }
+
+  /* The write-up */
+  .prose {
+    min-width: 0;
+  }
+
+  .prose :global(h2) {
+    font-size: var(--step-1);
+    letter-spacing: -0.04em;
+    margin: clamp(3.5rem, 7vw, 5.5rem) 0 1.25rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  /* Status is a short closing note, not a full section. */
+  .prose :global(h2#status) {
+    font-size: var(--step-2);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .prose :global(p),
+  .prose :global(ul) {
+    color: var(--cream-dim);
+    line-height: 1.7;
+  }
+
+  .prose :global(p + p) {
+    margin-top: 1rem;
+  }
+
+  /* The opening paragraph is the lead: larger and in full cream, where the eye lands. */
+  .prose :global(h2:first-child + p) {
+    font-size: var(--step-lead);
+    line-height: 1.5;
+    color: var(--cream);
+  }
+
+  /* Sub-headings inside a section name a component group. */
+  .prose :global(h3) {
+    margin: 2.25rem 0 0.25rem;
+    font-size: var(--step-3);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--cream);
+    scroll-margin-top: 2rem;
+  }
+
+  .prose :global(ul) {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .prose :global(li) {
+    text-wrap: pretty;
+    position: relative;
+    padding: 0.85rem 0 0.85rem 1.6rem;
+    border-top: 1px solid var(--cream-faint);
+  }
+
+  .prose :global(li)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.4rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1.5px solid var(--ir);
+  }
+
+  .prose :global(li strong) {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-data);
+    font-size: 0.85em;
+    color: var(--cream);
+  }
+
+  /* Testing reads as a label / fact grid. */
+  .prose :global(#testing ~ ul li) {
+    display: grid;
+    grid-template-columns: minmax(10rem, 15rem) 1fr;
+    column-gap: 1.5rem;
+    padding-left: 0;
+  }
+
+  .prose :global(#testing ~ ul li)::before {
+    display: none;
+  }
+
+  .prose :global(#testing ~ ul li strong) {
+    color: var(--cream);
+  }
+
+  .prose :global(ul + p) {
+    margin-top: 1.25rem;
+  }
+
+  /* Facts */
+  .fact-list {
+    display: grid;
+    margin: 0 0 1.5rem;
+  }
+
+  .fact-list div {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--cream-faint);
+  }
+
+  .fact-list div:first-child {
+    border-top: 1px solid var(--ir);
+  }
+
+  .fact-list dt {
+    color: var(--ir-soft);
+  }
+
+  .fact-list dd {
+    margin: 0.3rem 0 0;
+  }
+
+  /* Previous / next */
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: clamp(4rem, 9vw, 7rem) var(--gutter) 0;
+    padding: 1.6rem 1.75rem;
+  }
+
+  .pager-link {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .pager-link--next {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .pager-dir {
+    color: var(--cream-dim);
+  }
+
+  .pager-title :global(.pager-arrow) {
+    color: var(--ir);
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .pager-title {
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    /* Only splits a word when it alone is wider than the pager (very large text on phones). */
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pager-link:hover .pager-title {
+      text-decoration: underline;
+      text-decoration-color: var(--ir);
+    }
+
+    /* The arrow nudges toward where the link goes. */
+    .pager-link:hover :global(.pager-arrow) {
+      transform: translateX(-3px);
+    }
+
+    .pager-link:hover :global(.pager-arrow--next) {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pager-link:hover :global(.pager-arrow) {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .body {
+      grid-template-columns: minmax(0, 62ch) minmax(14rem, 17rem);
+    }
+
+    .rail {
+      display: none;
+    }
+
+    .visual {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .facts {
+      position: static;
+      order: -1;
+    }
+
+    .visual {
+      order: -2;
+    }
+
+    .source-head {
+      min-height: auto;
+      padding-top: max(5.5rem, calc(var(--header-h, 0px) + 1.5rem));
+    }
+
+    .prose :global(#testing ~ ul li) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.2rem;
+    }
+
+    .pager {
+      flex-direction: column;
+    }
+
+    .pager-link--next {
+      text-align: left;
+      margin-left: 0;
+    }
+  }
+</style>
